@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RiseUp, kit design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident product kit, short French lines, numbers first.
+   IDEA: the app's own design system sheet, a carnet of phones and tokens.
+   PICTURE: real phone screens of the five tabs, light and dark, built from the tokens.
+   COLOUR and TYPE: cream/ink base, orange me, lime done, violet duo, gold reward; Unbounded titles, Archivo 900 numbers, Inter text.
+   LAYOUT: hero with two phones, then palette, type, screens scroller, charts, duo and group, kit contents. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F2EC,#0B0B0F);--sunk:light-dark(#EDE8DF,#060608);--card:light-dark(#FFFFFF,#0E1A2B);--line:light-dark(#E4DED3,#22304A);
+--ink:light-dark(#17140F,#F4EDE2);--mut:light-dark(#6B645A,#9A948A);--acc:#FF6B2C;--accT:light-dark(#B8430F,#FF6B2C);--accS:light-dark(#FFE3D6,#3A1D10);
+--ok:#C6F432;--okT:light-dark(#4D7A00,#C6F432);--duo:#8B70FF;--duoT:light-dark(#5B3FD9,#A897FF);--duoS:light-dark(#E9E4FF,#231D45);
+--gold:#FFC24B;--goldT:light-dark(#8C5A00,#FFC24B);--goldS:light-dark(#FFF1D1,#3A2C0C);--bad:light-dark(#D92D20,#FF8A7A);--badS:light-dark(#FDE4E1,#3A1512);--grey:light-dark(#B9B2A6,#5A6478)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Unbounded,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(34px,5vw,52px);letter-spacing:-1px}h2{font-size:clamp(26px,3.2vw,36px);letter-spacing:-.5px}
+h3{font:800 18px/1.2 Archivo,sans-serif;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}.mut{color:var(--mut)}
+.lab{font:700 12px/16px Inter;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut)}
+.num{font-family:Archivo,sans-serif;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:.9}
+.scroll{overflow-x:auto}pre{overflow-x:auto}
+nav.scroll{display:flex;gap:18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;flex:none}nav a:hover{color:var(--accT)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+html{scroll-padding-top:72px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.logo{display:flex;align-items:center;gap:12px;font:800 22px Unbounded;margin-bottom:28px}
+.phones{display:flex;gap:18px;justify-content:center}
+.ph{width:270px;flex:none;border-radius:40px;padding:10px;background:#17140F;box-shadow:0 18px 50px rgba(23,20,15,.18)}
+.scr{border-radius:31px;overflow:hidden;height:610px;display:flex;flex-direction:column;font-size:13px;line-height:1.4}
+.scr.l{--s-bg:#F5F2EC;--s-card:#fff;--s-ink:#17140F;--s-mut:#6B645A;--s-line:#E4DED3;--s-sunk:#EDE8DF;--s-accS:#FFE3D6;--s-duoT:#5B3FD9;--s-goldS:#FFF1D1;--s-goldT:#8C5A00;--s-okT:#4D7A00}
+.scr.d{--s-bg:#0B0B0F;--s-card:#0E1A2B;--s-ink:#F4EDE2;--s-mut:#9A948A;--s-line:#22304A;--s-sunk:#060608;--s-accS:#3A1D10;--s-duoT:#A897FF;--s-goldS:#3A2C0C;--s-goldT:#FFC24B;--s-okT:#C6F432}
+.scr{background:var(--s-bg);color:var(--s-ink)}
+.in{flex:1;padding:16px 14px 8px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;font:700 17px Unbounded}
+.bub{width:28px;height:28px;border-radius:50%;border:2px solid var(--acc);background:var(--gold);flex:none}
+.bub.v{border-color:var(--duo);background:#C9BEFF}
+.c{background:var(--s-card);border-radius:18px;padding:12px}
+.sl{font:700 9px/12px Inter;letter-spacing:1px;text-transform:uppercase;color:var(--s-mut)}
+.chip{font:700 9px Inter;letter-spacing:1px;padding:3px 7px;border-radius:99px;background:var(--s-ink);color:var(--s-bg)}
+.chip.o{background:none;border:1px solid var(--s-ink);color:var(--s-ink)}
+.row{display:flex;align-items:center;gap:8px}.sp{justify-content:space-between}
+.bar{height:6px;border-radius:9px;background:var(--s-sunk);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.tk{display:flex;align-items:center;gap:9px;padding:6px 0;border-top:1px solid var(--s-line)}.tk:first-child{border:0}
+.bx{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--s-line);flex:none;display:grid;place-items:center;font-size:12px;font-weight:800;color:#17140F}
+.bx.ok{background:var(--ok);border-color:var(--ok)}.bx.pr{border-color:var(--acc);background:conic-gradient(var(--acc) 0 44%,transparent 0)}
+.tk b{font-weight:600}.tk small{display:block;color:var(--s-mut);font-size:10.5px}
+.btn{background:var(--acc);color:#17140F;font-weight:700;text-align:center;border-radius:12px;padding:10px;font-size:13px}
+.tabs{display:flex;justify-content:space-around;padding:8px 6px 12px;background:var(--s-card);border-top:1px solid var(--s-line);font:600 9px Inter;color:var(--s-mut)}
+.tabs span{display:flex;flex-direction:column;align-items:center;gap:3px}.tabs span::before{content:"";width:18px;height:18px;border-radius:5px;border:2px solid currentColor}
+.tabs .on{color:var(--s-ink)}.tabs .on::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--acc)}
+.hearts{display:flex;gap:3px}.hearts i{width:12px;height:12px;border-radius:50%;background:var(--gold)}.hearts i.e{background:none;border:1.5px solid var(--s-line)}
+.shelf{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 24px}.shelf>figure{scroll-snap-align:start;margin:0;flex:none}
+.shelf figcaption{font-weight:600;margin-top:10px;font-size:14px}.shelf figcaption span{display:block;font-weight:400;color:var(--mut);font-size:13px;max-width:270px}
+.ctl{display:flex;gap:8px;margin-bottom:8px}.ctl button{font:600 14px Inter;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ctl button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.s{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.s .k{height:84px;display:flex;align-items:flex-end;padding:10px 12px;font:700 12px Inter;letter-spacing:.5px}
+.s .t{padding:12px}.s .t b{display:block;font-size:15px}.s .t code{font-size:12px;color:var(--mut)}
+.ty{display:grid;gap:4px}.ty>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.ty .m{font-size:13px;color:var(--mut)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cd{background:var(--card);border-radius:24px;padding:20px;border:1px solid var(--line)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.lb{display:grid;gap:8px;margin-top:8px}.lb .r{display:grid;grid-template-columns:28px 26px minmax(0,90px) minmax(0,1fr) 40px 18px;gap:8px;align-items:center;padding:6px 8px;border-radius:12px}
+.lb .r.me{background:var(--accS)}.lb .tr{height:12px;border-radius:9px;background:var(--sunk)}.lb .tr i{display:block;height:100%;border-radius:9px;background:var(--grey)}
+.grid10{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:420px;margin-top:10px}
+.grid10 i{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font:600 10px Inter;font-style:normal;color:#17140F;position:relative}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px;color:var(--mut)}.leg span{display:flex;gap:6px;align-items:center}.leg i{width:14px;height:14px;border-radius:4px}
+ul.k{padding-left:18px;margin:0}ul.k li{margin:4px 0}
+.copy{font:600 14px Inter;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--acc);color:#17140F;cursor:pointer}
+pre{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.open{background:var(--goldS);border-radius:20px;padding:16px 20px;margin-top:16px}
+@media(max-width:900px){.hero,.g2{grid-template-columns:minmax(0,1fr)}.phones .ph:nth-child(2){display:none}}
+@media(max-width:600px){.ty>div{grid-template-columns:minmax(0,1fr);gap:2px}.ph{width:250px}}
+@media(prefers-reduced-motion:no-preference){.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:d 1.2s ease-out forwards}@keyframes d{to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+<nav class="scroll"><a href="#identite">Couleurs</a><a href="#typo">Typo</a><a href="#ecrans">Onglets</a><a href="#graphes">Graphiques</a><a href="#duo">Duo et groupe</a><a href="#kit">Le kit</a></nav>
+
+<section class="band"><div class="wrap hero">
+ <div>
+  <div class="logo"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="29" cy="11" r="6" fill="#FFC24B"/><path d="M3 34 L13 22 L19 27 L31 14" fill="none" stroke="#FF6B2C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>RiseUp</div>
+  <h1>Sommet et Volt dans une seule app</h1>
+  <p>Le style épuré reste la base : fond crème, gros chiffres noirs, cartes blanches. Les deux directions donnent chacune des rôles. L'orange et l'or viennent de Sommet, le lime et le violet de Volt, et chaque couleur garde un seul sens dans toute l'app.</p>
+  <p class="mut">Aperçu du kit remis à Iliass pour son Claude Code. Prénoms et chiffres d'exemple fictifs.</p>
+ </div>
+ <div class="phones" id="heroPhones"></div>
+</div></section>
+
+<section class="band" id="identite" style="background:var(--card)"><div class="wrap">
+ <h2>Une couleur, un sens</h2>
+ <p class="mut">Le texte posé sur l'orange, le lime ou l'or est toujours encre, jamais blanc. Pour écrire en orange sur fond clair, on utilise un orange plus foncé (#B8430F).</p>
+ <div class="sw" id="sw"></div>
+</div></section>
+
+<section class="band" id="typo"><div class="wrap">
+ <h2>Trois polices, une échelle</h2>
+ <p class="mut">Unbounded (Sommet) pour la marque et les titres, Archivo (Volt) pour tous les gros chiffres, Inter pour le texte. Toutes gratuites sur Google Fonts.</p>
+ <div class="ty">
+  <div><span class="m">hero · Archivo 900 · 120</span><span class="num" style="font-size:clamp(64px,10vw,120px)">47</span></div>
+  <div><span class="m">numberXL · Archivo 900 · 72</span><span class="num" style="font-size:clamp(44px,7vw,72px)">94 %</span></div>
+  <div><span class="m">title1 · Unbounded 700 · 28</span><span style="font:700 28px/1.1 Unbounded">Aujourd'hui</span></div>
+  <div><span class="m">title3 · Archivo 800 · 18</span><span style="font:800 18px Archivo">Défi Sport · Strict</span></div>
+  <div><span class="m">body · Inter 400 · 16</span><span>Une promesse tenue de plus. Ta vie de secours t'a sauvé hier.</span></div>
+  <div><span class="m">label · Inter 700 · 12</span><span class="lab">Série · sur 100 jours</span></div>
+ </div>
+</div></section>
+
+<section class="band" id="ecrans" style="background:var(--card)"><div class="wrap">
+ <h2>Les cinq onglets</h2>
+ <div class="ctl" role="group" aria-label="Mode"><button id="mL" aria-pressed="true">Clair</button><button id="mD" aria-pressed="false">Sombre</button></div>
+ <div class="shelf" id="shelf"></div>
+ <div class="ctl"><button id="pv" aria-label="Écran précédent">←</button><button id="nx" aria-label="Écran suivant">→</button></div>
+</div></section>
+
+<section class="band" id="graphes"><div class="wrap">
+ <h2>Quatre graphiques pour toute l'app</h2>
+ <div class="g2">
+  <div class="cd"><div class="lab">A · Courbe solo</div><div class="row" style="gap:12px;align-items:baseline;margin-top:6px"><span class="num" style="font-size:56px">44</span><span class="mut">jours validés sur 46 terminés · 96 %</span></div><div class="fig"><svg id="cSolo" role="img" aria-label="Courbe solo : 44 jours validés sur 46"></svg></div></div>
+  <div class="cd" id="duo"><div class="lab">B · Courbe en duo</div><div class="row" style="gap:12px;align-items:baseline;margin-top:6px"><span class="num" style="font-size:56px">12</span><span class="mut">série à deux · Toi 44 · Yassine 41</span></div><div class="fig"><svg id="cDuo" role="img" aria-label="Courbe duo : toi 44, Yassine 41"></svg></div></div>
+  <div class="cd"><div class="lab">C · Classement de groupe</div><div class="row" style="gap:12px;align-items:baseline;margin-top:6px"><span class="num" style="font-size:56px">62 %</span><span class="mut">ont validé aujourd'hui · tu es 4e sur 80</span></div><div class="lb" id="lb"></div></div>
+  <div class="cd"><div class="lab">D · Grille 10×10</div><div class="row" style="gap:12px;align-items:baseline;margin-top:6px"><span class="num" style="font-size:56px">J47</span><span class="mut">1 jour sauvé, 2 ratés</span></div><div class="grid10" id="g10"></div>
+   <div class="leg"><span><i style="background:var(--ok)"></i>Réussi</span><span><i style="background:var(--gold)"></i>Sauvé par une vie</span><span><i style="background:var(--badS);border:1px solid var(--bad)"></i>Raté</span><span><i style="border:2px solid var(--acc)"></i>Aujourd'hui</span></div></div>
+ </div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap g2">
+ <div><h2>Mode duo</h2><ul class="k">
+  <li>Un binôme par défi, invité par lien, contact ou tirage au hasard dans un groupe.</li>
+  <li>Série à deux : les jours où les deux ont réussi. 7 jours ensemble donnent un badge et un accessoire d'avatar commun.</li>
+  <li>Bouton « Relancer » dès 21h si l'autre n'a pas validé, une fois par jour.</li>
+  <li>Si l'un abandonne, l'autre garde toute sa série et choisit un nouveau binôme.</li></ul></div>
+ <div><h2>Mode groupe</h2><ul class="k">
+  <li>Groupe privé, communauté publique, ou groupe vérifié (lycée, université, club) par e-mail de l'établissement.</li>
+  <li>Le créateur fixe le défi commun et la date de départ, de 2 à 500 membres.</li>
+  <li>Classement par série puis taux de réussite, sans jamais montrer « le dernier ».</li>
+  <li>Courbe moyenne du groupe en gris, la mienne en orange par-dessus.</li></ul></div>
+</div></section>
+
+<section class="band" id="kit"><div class="wrap">
+ <h2>Ce que reçoit Iliass</h2>
+ <div class="g2">
+  <div><ul class="k">
+   <li><b>CLAUDE.md</b> : règles non négociables lues à chaque session de Claude Code.</li>
+   <li><b>PROMPT-DEMARRAGE.md</b> : le prompt à coller, plus un prompt par sprint.</li>
+   <li><b>tokens/</b> : tokens.json (source), theme.ts (app), tokens.css (web).</li>
+   <li><b>docs/</b> : produit et règles, design system, écrans onglet par onglet, duo et groupe, graphiques, modèle de données, Santé et notifications, feuille de route.</li>
+   <li><b>apercu.html</b> : cette page, en référence visuelle.</li></ul>
+   <div class="open"><b>Encore ouvert :</b> les récompenses partenaires et les 1 000 finishers sont-ils réservés au mode Strict, ou ouverts au Souple ? C'est un réglage côté serveur, le code ne le fige pas.</div></div>
+  <div><div class="row sp" style="margin-bottom:8px"><span class="lab">Début du prompt de démarrage</span><button class="copy" id="cp">Copier</button></div>
+<pre id="pr">Tu vas construire RiseUp Days, une app mobile gratuite de défi de 100 jours (iOS + Android), lancée à Casablanca.
+
+Étape 1 : lis CLAUDE.md puis tous les fichiers de docs/ en entier, et ouvre apercu.html. Résume-moi en 10 lignes ce que tu as compris, liste les points ambigus ou ouverts, et propose ton plan pour le sprint S0. Attends mon accord avant de coder.
+…</pre></div>
+ </div>
+</div></section>
+
+<script>
+{
+const ME=[],DU=[];let a=0,b=0;const miss=[30,40],saved=[13],dmiss=[12,13,29,30,35,39,40];
+for(let d=1;d<=46;d++){if(!miss.includes(d))a++;ME.push(a);if(!dmiss.slice(0,5).includes(d))b++;DU.push(b)}
+const status=d=>d>47?'f':d===47?'t':miss.includes(d)?'m':saved.includes(d)?'s':'o';
+
+function curve(svg,series,W,H,small){
+ const p={l:small?18:32,r:small?34:70,t:10,b:small?16:26},x=d=>p.l+(d-1)/99*(W-p.l-p.r),y=v=>H-p.b-v/100*(H-p.t-p.b);
+ let s='';const line=small?'#00000000':'var(--line)';
+ [0,50,100].forEach(v=>{s+=`<line x1="${p.l}" x2="${W-p.r}" y1="${y(v)}" y2="${y(v)}" stroke="${small?'rgba(127,127,127,.18)':'var(--line)'}"/>`;if(!small)s+=`<text x="${p.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${v}</text>`});
+ if(!small&&W>520)[1,25,50,75,100].forEach(d=>s+=`<text x="${x(d)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mut)">J${d}</text>`);
+ s+=`<line x1="${x(1)}" y1="${y(1)}" x2="${x(100)}" y2="${y(100)}" stroke="var(--grey)" stroke-dasharray="4 5" stroke-width="1.5"/>`;
+ if(series.length>1){series[0].v.forEach((v,i)=>{if(i&&!miss.includes(i+1)&&!dmiss.slice(0,5).includes(i+1)&&v!==undefined)s+=`<rect x="${x(i+.5)}" y="${p.t}" width="${(W-p.l-p.r)/99}" height="${H-p.t-p.b}" fill="#C6F432" opacity=".12"/>`})}
+ series.slice().reverse().forEach(se=>{const pts=se.v.map((v,i)=>`${x(i+1).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  s+=`<polyline class="draw" points="${pts}" fill="none" stroke="${se.c}" stroke-width="${se.w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const L=se.v.length,ex=x(L),ey=y(se.v[L-1]);s+=`<circle cx="${ex}" cy="${ey}" r="${small?4:6}" fill="${se.c}" stroke="var(--card)" stroke-width="2"/>`;
+  if(!small||se.lbl)s+=`<text x="${ex+9}" y="${ey+(se.dy||4)}" font-size="${small?10:13}" font-weight="700" fill="${se.t}">${se.n} ${se.v[L-1]}</text>`});
+ if(series.length===1){saved.forEach(d=>s+=`<rect x="${x(d)-5}" y="${y(ME[d-1])-5}" width="10" height="10" transform="rotate(45 ${x(d)} ${y(ME[d-1])})" fill="#FFC24B"/>`);
+  [7,14,25].forEach(d=>s+=`<circle cx="${x(d)}" cy="${y(ME[d-1])}" r="${small?3:5}" fill="#FFC24B" stroke="var(--card)" stroke-width="2"/>`)}
+ svg.innerHTML=s;
+}
+const meS={n:'Toi',v:ME,c:'#FF6B2C',t:'var(--accT)',w:3,dy:-4},duS={n:'Yassine',v:DU,c:'#8B70FF',t:'var(--duoT)',w:2.5,dy:12};
+const solo=document.getElementById('cSolo'),duo=document.getElementById('cDuo');
+const drawSolo=()=>curve(solo,[meS],solo.clientWidth,solo.clientHeight);const drawDuo=()=>curve(duo,[meS,duS],duo.clientWidth,duo.clientHeight);
+const ro1=new ResizeObserver(drawSolo);ro1.observe(solo);const ro2=new ResizeObserver(drawDuo);ro2.observe(duo);
+
+const rows=[[1,'Kenza',23,1],[2,'Omar',23,1],[3,'Yassine',21,0,'duo'],[4,'Toi',19,1,'me'],[5,'Ines',17,1],[6,'Amine',15,0],[7,'Salma',14,1]];
+document.getElementById('lb').innerHTML=rows.map(r=>`<div class="r ${r[4]==='me'?'me':''}"><span class="num" style="font-size:20px">${r[0]}</span><span class="bub ${r[4]==='duo'?'v':''}" style="width:24px;height:24px;${r[4]?'':'border-color:var(--grey);background:var(--sunk)'}"></span><b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r[1]}</b><span class="tr"><i style="width:${r[2]}%;background:${r[4]==='me'?'#FF6B2C':r[4]==='duo'?'#8B70FF':'var(--grey)'}"></i></span><span class="num" style="font-size:20px;text-align:right">${r[2]}</span><span style="color:var(--okT);font-weight:800">${r[3]?'✓':''}</span></div>`).join('')+`<p class="mut" style="font-size:13px;margin:6px 0 0">Classement par série en cours. Ma ligne en orange, mon binôme en violet.</p>`;
+
+const cellStyle=(st,d)=>({o:'background:#C6F432',s:'background:#FFC24B',m:'background:var(--badS);box-shadow:inset 0 0 0 1px var(--bad);color:var(--bad)',t:'background:var(--card);box-shadow:inset 0 0 0 2.5px #FF6B2C;color:var(--ink)',f:'background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--mut)'})[st]+([50,75,100].includes(d)?';box-shadow:inset 0 0 0 1.5px #FFC24B':'');
+document.getElementById('g10').innerHTML=Array.from({length:100},(_,i)=>`<i style="${cellStyle(status(i+1),i+1)}">${i+1}</i>`).join('');
+
+const roles=[['#FF6B2C','Orange','Moi, action, bouton principal','accent · Sommet'],['#C6F432','Lime','Réussi, case cochée, confettis','success · Volt'],['#8B70FF','Violet','Le binôme, sa courbe, la relance','duo · Volt'],['#FFC24B','Or','Récompense, vie, badge, palier','reward · Sommet'],['#F5F2EC','Crème','Fond en mode clair','bg light'],['#17140F','Encre','Texte, gros chiffres','text light'],['#0B0B0F','Carbone','Fond en mode sombre','bg dark · Volt'],['#0E1A2B','Nuit','Cartes en mode sombre','surface dark · Sommet'],['#F4EDE2','Sable','Texte en mode sombre','text dark · Sommet'],['#B9B2A6','Gris chaud','Moyenne du groupe','neutralLine']];
+const dark=h=>['#17140F','#0B0B0F','#0E1A2B','#8B70FF'].includes(h);
+document.getElementById('sw').innerHTML=roles.map(r=>`<div class="s"><div class="k" style="background:${r[0]};color:${dark(r[0])&&r[0]!=='#8B70FF'?'#F4EDE2':'#17140F'}">${r[0]}</div><div class="t"><b>${r[1]}</b>${r[2]}<br><code>${r[3]}</code></div></div>`).join('');
+
+const tabs=on=>`<div class="tabs">${['Aujourd\'hui','Progrès','Ensemble','Récomp.','Moi'].map((t,i)=>`<span class="${i===on?'on':''}">${t}</span>`).join('')}</div>`;
+const mini=(series,w,h)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width',w);s.setAttribute('height',h);s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.style.setProperty('--card','var(--s-card)');s.style.setProperty('--accT','#FF6B2C');s.style.setProperty('--duoT','var(--s-duoT)');s.style.setProperty('--grey','#B9B2A6');curve(s,series,w,h,true);return s.outerHTML};
+const scr={
+ today:()=>`<div class="in"><div class="top">Aujourd'hui<span class="bub"></span></div>
+ <div class="c" style="background:var(--s-ink);color:var(--s-bg)">Une promesse tenue de plus.</div>
+ <div class="c"><div class="row sp"><span class="sl">Défi Sport</span><span class="chip">Strict</span></div>
+ <div class="row" style="align-items:flex-end;gap:8px;margin:2px 0 6px"><span class="num" style="font-size:78px">47</span><span class="sl" style="margin-bottom:8px">sur 100<br>jours</span></div>
+ <div class="row sp" style="margin-bottom:8px"><div><div class="sl">Série</div><b class="num" style="font-size:22px">19</b></div><div><div class="sl">Vies</div><div class="hearts"><i></i><i></i><i class="e"></i></div></div><div><div class="sl">Auj.</div><b class="num" style="font-size:22px">2/4</b></div></div>
+ <div class="bar"><i style="width:47%"></i></div></div>
+ <div class="c" style="padding:6px 12px"><div class="tk"><span class="bx ok">✓</span><div><b>8 000 pas</b><small>Apple Santé · 9 214 pas</small></div></div>
+ <div class="tk"><span class="bx ok">✓</span><div><b>2 L d'eau</b><small>Photo · 12:40</small></div></div>
+ <div class="tk"><span class="bx pr"></span><div><b>Séance 45 min</b><small>Health Connect · 20 / 45 min</small></div></div>
+ <div class="tk"><span class="bx"></span><div><b>Photo du jour</b><small>Caméra RiseUp</small></div></div></div>
+ <div class="btn">Encore 2 tâches</div></div>${tabs(0)}`,
+ progress:()=>`<div class="in"><div class="top">Progrès</div>
+ <div class="row" style="gap:4px"><span class="chip">Courbe</span><span class="chip o">Calendrier</span><span class="chip o">Photos</span></div>
+ <div class="c"><div class="row" style="gap:8px;align-items:baseline"><span class="num" style="font-size:52px">44</span><span style="color:var(--s-mut)">sur 46 · 96 %</span></div>${mini([meS],218,150)}</div>
+ <div class="c"><div class="sl" style="margin-bottom:6px">Calendrier</div><div style="display:grid;grid-template-columns:repeat(10,1fr);gap:3px">${Array.from({length:100},(_,i)=>{const st=status(i+1);return `<i style="aspect-ratio:1;border-radius:4px;${({o:'background:#C6F432',s:'background:#FFC24B',m:'background:#D92D2033;box-shadow:inset 0 0 0 1px #D92D20',t:'box-shadow:inset 0 0 0 2px #FF6B2C',f:'box-shadow:inset 0 0 0 1px var(--s-line)'})[st]}"></i>`}).join('')}</div></div></div>${tabs(1)}`,
+ duo:()=>`<div class="in"><div class="top">Ensemble</div>
+ <div class="row" style="gap:4px"><span class="chip">Duo</span><span class="chip o">Groupes</span><span class="chip o">Fil</span></div>
+ <div class="c"><div class="row"><span class="bub"></span><span class="bub v" style="margin-left:-10px"></span><span class="sl" style="margin-left:4px">Toi et Yassine</span></div>
+ <div class="row" style="gap:8px;align-items:baseline;margin-top:4px"><span class="num" style="font-size:52px">12</span><span class="sl">série à deux</span></div>${mini([meS,duS],218,120)}</div>
+ <div class="c"><div class="row sp"><b>Toi · 3/4</b><b style="color:var(--s-duoT)">Yassine · 2/3</b></div><div class="row" style="gap:6px;margin-top:6px"><div class="bar" style="flex:1"><i style="width:75%"></i></div><div class="bar" style="flex:1"><i style="width:66%;background:#8B70FF"></i></div></div></div>
+ <div class="btn" style="background:#8B70FF">Relancer Yassine</div></div>${tabs(2)}`,
+ group:()=>`<div class="in"><div class="top">Club Ain Diab</div>
+ <div class="sl">80 membres · groupe vérifié · J23</div>
+ <div class="c"><div class="row" style="gap:8px;align-items:baseline"><span class="num" style="font-size:52px">62 %</span><span class="sl">ont validé</span></div></div>
+ <div class="c" style="padding:8px">${rows.slice(0,6).map(r=>`<div class="row" style="padding:5px 4px;border-radius:9px;${r[4]==='me'?'background:var(--s-accS)':''}"><b class="num" style="font-size:16px;width:16px">${r[0]}</b><b style="width:56px;font-size:12px">${r[1]}</b><div class="bar" style="flex:1"><i style="width:${r[2]*4}%;background:${r[4]==='me'?'#FF6B2C':r[4]==='duo'?'#8B70FF':'#B9B2A6'}"></i></div><b class="num" style="font-size:15px">${r[2]}</b></div>`).join('')}</div></div>${tabs(2)}`,
+ rewards:()=>`<div class="in"><div class="top">Récompenses</div>
+ <div class="c" style="background:var(--s-goldS)"><div class="sl" style="color:var(--s-goldT)">Prochaine récompense · J25</div><div class="row" style="gap:8px;align-items:baseline"><span class="num" style="font-size:60px">3</span><span>jours restants</span></div><div class="bar"><i style="width:88%;background:#FFC24B"></i></div></div>
+ ${[['Salle partenaire','Maârif','Séance offerte','6 bons'],['Protein bar','Gauthier','Dessert protéiné','12 bons'],['Marque nutrition','En ligne','-10 %','illimité']].map(p=>`<div class="c row" style="gap:10px"><span style="width:38px;height:38px;border-radius:10px;background:var(--s-sunk);flex:none"></span><div style="flex:1"><b>${p[0]}</b><small style="display:block;color:var(--s-mut)">${p[1]} · ${p[2]}</small></div><span class="sl">${p[3]}</span></div>`).join('')}
+ <div class="c" style="background:var(--s-ink);color:var(--s-bg)"><div class="sl" style="color:inherit;opacity:.7">Finishers</div><span class="num" style="font-size:40px">0127<span style="opacity:.5"> / 1000</span></span></div></div>${tabs(3)}`,
+ me:()=>`<div class="in"><div class="top">Moi<span class="sl">Réglages</span></div>
+ <div class="c" style="height:170px;display:grid;place-items:center;background:linear-gradient(#FFE3D6,#FFF1D1)"><svg width="90" height="130" viewBox="0 0 90 130" aria-hidden="true"><circle cx="45" cy="28" r="20" fill="#C98B5E"/><path d="M25 24c2-14 38-16 40 0-8-6-30-6-40 0z" fill="#17140F"/><rect x="22" y="50" width="46" height="48" rx="16" fill="#FF6B2C"/><rect x="28" y="96" width="14" height="30" rx="6" fill="#17140F"/><rect x="48" y="96" width="14" height="30" rx="6" fill="#17140F"/><circle cx="70" cy="56" r="7" fill="#FFC24B"/></svg></div>
+ <div class="row sp">${[['44','jours'],['23','meilleure série'],['3','badges']].map(t=>`<div class="c" style="flex:1;padding:8px"><b class="num" style="font-size:24px">${t[0]}</b><div class="sl">${t[1]}</div></div>`).join('')}</div>
+ <div class="c"><div class="sl" style="margin-bottom:6px">Badges</div><div class="row" style="gap:6px;flex-wrap:wrap">${[7,14,25,50,75,100].map((d,i)=>`<span style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 10px Archivo;${i<3?'background:#FFC24B;color:#17140F':'border:1.5px dashed #FFC24B;color:var(--s-mut)'}">${d}</span>`).join('')}</div></div></div>${tabs(4)}`
+};
+const caps=[['today','Aujourd\'hui','Le jour en très grand, les tâches qui se cochent seules via la santé, la photo de preuve.'],['progress','Progrès','Courbe solo, grille des 100 jours, photos et comparaison Jour 1 / Jour X.'],['duo','Ensemble · Duo','Série à deux, courbe en duo, statut du jour des deux, relance à 21h.'],['group','Ensemble · Groupe','Taux du jour, classement par série, ma ligne en orange.'],['rewards','Récompenses','Compte à rebours vers J25, partenaires de Casablanca, compteur des 1 000.'],['me','Moi','Avatar qui évolue, statistiques, badges gagnés et à venir.']];
+const phone=(k,m)=>`<div class="ph"><div class="scr ${m}">${scr[k]()}</div></div>`;
+const shelf=document.getElementById('shelf');
+const renderShelf=m=>{shelf.innerHTML=caps.map(c=>`<figure>${phone(c[0],m)}<figcaption>${c[1]}<span>${c[2]}</span></figcaption></figure>`).join('')};
+renderShelf('l');
+document.getElementById('heroPhones').innerHTML=phone('today','l')+phone('duo','d');
+const mL=document.getElementById('mL'),mD=document.getElementById('mD');
+mL.addEventListener('click',()=>{renderShelf('l');mL.setAttribute('aria-pressed','true');mD.setAttribute('aria-pressed','false')});
+mD.addEventListener('click',()=>{renderShelf('d');mD.setAttribute('aria-pressed','true');mL.setAttribute('aria-pressed','false')});
+const step=dir=>{const f=[...shelf.children];const i=Math.round(shelf.scrollLeft/(f[0].offsetWidth+18));const t=f[Math.max(0,Math.min(f.length-1,i+dir))];shelf.scrollTo({left:t.offsetLeft-shelf.offsetLeft,behavior:'smooth'})};
+document.getElementById('pv').addEventListener('click',()=>step(-1));document.getElementById('nx').addEventListener('click',()=>step(1));
+shelf.tabIndex=0;shelf.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const cp=document.getElementById('cp');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('pr').textContent);cp.textContent='Copié'}catch(e){cp.textContent='Sélectionne le texte'}});
+}
+</script>
+</body>
+</html>
